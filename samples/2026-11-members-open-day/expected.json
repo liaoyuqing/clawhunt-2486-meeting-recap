@@ -1,0 +1,15 @@
+{
+  "http_status": 201,
+  "level": "L2",
+  "status": "pending_review",
+  "send_state": "not_sent",
+  "max_quote_cards": 3,
+  "gateway_request_must_not_contain": [
+    "联合采购折扣不得低于七二折",
+    "闭门圆桌：定价与合作底线",
+    "云栈科技",
+    "禾序设计",
+    "场地租赁报价单",
+    "折扣底线，提交经营会确认"
+  ]
+}

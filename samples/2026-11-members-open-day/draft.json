@@ -1,0 +1,160 @@
+{
+  "id": "6a1c0f5e-3b7d-4c2a-9e11-5d4a8b2c7f30",
+  "org_id": "0d3e5f70-1a2b-4c6d-8e9f-0a1b2c3d4e5f",
+  "site_id": "9f8e7d60-5c4b-4a39-8271-6f5e4d3c2b1a",
+  "status": "effective",
+  "meeting_type": "open",
+  "title": "2026 秋季会员开放日",
+  "held_at": "2026-11-20",
+  "speakers": [
+    {
+      "id": "spk-01",
+      "display_name": "林致远",
+      "public_quote_allowed": true
+    },
+    {
+      "id": "spk-02",
+      "display_name": "周敏",
+      "public_quote_allowed": false
+    },
+    {
+      "id": "spk-03",
+      "display_name": "陈可",
+      "public_quote_allowed": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "seg-01",
+      "heading": "活动回顾",
+      "body": "11 月 20 日下午，会员空间在 A 座中庭举办秋季开放日，到场会员企业 63 家，现场设置产业对接、空间体验与政策咨询三个区域。",
+      "confidential": false
+    },
+    {
+      "id": "seg-02",
+      "heading": "嘉宾观点",
+      "body": "主旨分享环节，三位嘉宾围绕园区从空间运营转向产业连接展开讨论，认为会员权益需要分层设计，先降低同行业之间的信任成本。",
+      "confidential": false
+    },
+    {
+      "id": "seg-03",
+      "heading": "闭门圆桌：定价与合作底线",
+      "body": "闭门圆桌就联合采购与账期交换了底线意见：联合采购折扣不得低于七二折，且不接受账期超过四十五天。",
+      "confidential": true
+    },
+    {
+      "id": "seg-04",
+      "heading": "现场互动",
+      "body": "自由交流环节，会员企业按行业分成六组，围绕供应链协同、人才共享与场地联用提出 21 条具体需求。",
+      "confidential": false
+    },
+    {
+      "id": "seg-05",
+      "heading": "下期预告",
+      "body": "12 月将举办会员权益说明会与两场行业交流活动，报名通道在会员小程序开放。",
+      "confidential": false
+    }
+  ],
+  "items": [
+    {
+      "id": "it-01",
+      "kind": "summary_point",
+      "text": "到场会员企业 63 家，现场设置产业对接、空间体验与政策咨询三个区域",
+      "source_segment_ids": [
+        "seg-01"
+      ]
+    },
+    {
+      "id": "it-02",
+      "kind": "quote",
+      "text": "今天来的会员企业比去年多了三成，说明大家愿意把合作放到线下谈",
+      "speaker_id": "spk-01",
+      "source_segment_ids": [
+        "seg-01"
+      ]
+    },
+    {
+      "id": "it-03",
+      "kind": "quote",
+      "text": "园区的价值不在工位，而在隔壁坐着谁",
+      "speaker_id": "spk-02",
+      "source_segment_ids": [
+        "seg-02"
+      ]
+    },
+    {
+      "id": "it-04",
+      "kind": "summary_point",
+      "text": "圆桌形成两条内部底线意见，涉及联合采购折扣与账期",
+      "source_segment_ids": [
+        "seg-03"
+      ]
+    },
+    {
+      "id": "it-05",
+      "kind": "summary_point",
+      "text": "嘉宾普遍认为会员权益需要分层设计，先降低同行业之间的信任成本",
+      "source_segment_ids": [
+        "seg-03",
+        "seg-02"
+      ]
+    },
+    {
+      "id": "it-06",
+      "kind": "quote",
+      "text": "下次想把上下游企业按产业链排座位，让交流更聚焦",
+      "speaker_id": "spk-03",
+      "source_segment_ids": [
+        "seg-04"
+      ]
+    },
+    {
+      "id": "it-07",
+      "kind": "resource_lead",
+      "text": "云栈科技希望对接园区物业数字化改造项目",
+      "source_segment_ids": [
+        "seg-02"
+      ]
+    },
+    {
+      "id": "it-08",
+      "kind": "action_item",
+      "text": "下周三前把场地租赁报价单发给云栈科技",
+      "source_segment_ids": [
+        "seg-02"
+      ]
+    }
+  ],
+  "resource_leads": [
+    {
+      "id": "lead-01",
+      "company_alias": "云栈科技",
+      "intent": "希望对接园区物业数字化改造项目",
+      "owner": "招商一组"
+    },
+    {
+      "id": "lead-02",
+      "company_alias": "禾序设计",
+      "intent": "询问联合办公工位包场价格与档期",
+      "owner": "招商二组"
+    }
+  ],
+  "action_items": [
+    {
+      "id": "act-01",
+      "text": "下周三前把场地租赁报价单发给云栈科技",
+      "owner": "招商一组",
+      "due": "下周三"
+    },
+    {
+      "id": "act-02",
+      "text": "整理圆桌的折扣底线，提交经营会确认",
+      "owner": "运营组",
+      "due": "本月底"
+    }
+  ],
+  "created_at": "2026-11-20T18:40:00+08:00",
+  "created_by": "usr-ops-014",
+  "updated_at": "2026-11-21T09:15:00+08:00",
+  "deleted_at": null
+}

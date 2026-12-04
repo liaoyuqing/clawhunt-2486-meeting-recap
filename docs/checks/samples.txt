@@ -1,0 +1,3 @@
+sample=2026-11-members-open-day http_status=201 code=- level=L2 review=pending_review quotes=3 leak_hits=0 internal_fields=0 gateway_calls=1 expected=True
+sample=2026-12-closed-door-roundtable http_status=409 code=CLOSED_DOOR_NO_RECAP level=- review=- quotes=0 leak_hits=0 internal_fields=0 gateway_calls=0 expected=True
+RESULT=PASS samples=2 failures=0

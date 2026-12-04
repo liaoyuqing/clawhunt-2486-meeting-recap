@@ -1,0 +1,4 @@
+template=prompts/ops/meeting_recap/v1.md feature_code=ops.meeting.recap version=1 sections=4 slots=3 checks=4/4
+schema=schemas/ops/meeting_recap.v1.json dialect=2020-12 title_max=64 summary_max=120 quote_max=3 quote_text_max=60 checks=7/7
+sample=2026-11-members-open-day output_schema_valid=true sections=4 quotes=3
+RESULT=PASS checks=3 failures=0

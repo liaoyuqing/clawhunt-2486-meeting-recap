@@ -1,0 +1,87 @@
+{
+  "id": "rcp-6d08155301fa",
+  "source_draft_id": "6a1c0f5e-3b7d-4c2a-9e11-5d4a8b2c7f30",
+  "level": "L2",
+  "status": "pending_review",
+  "send_state": "not_sent",
+  "output": {
+    "title": "2026 秋季会员开放日 · 对外回顾",
+    "summary": "11 月 20 日下午，会员空间在 A 座中庭举办秋季开放日，到场会员企业 63 家，现场设置产业对接、空间体验与政策咨询三个区域。",
+    "sections": [
+      {
+        "key": "activity_review",
+        "heading": "活动回顾",
+        "body": "11 月 20 日下午，会员空间在 A 座中庭举办秋季开放日，到场会员企业 63 家，现场设置产业对接、空间体验与政策咨询三个区域。"
+      },
+      {
+        "key": "guest_insights",
+        "heading": "嘉宾观点",
+        "body": "主旨分享环节，三位嘉宾围绕园区从空间运营转向产业连接展开讨论，认为会员权益需要分层设计，先降低同行业之间的信任成本。"
+      },
+      {
+        "key": "on_site_interaction",
+        "heading": "现场互动",
+        "body": "自由交流环节，会员企业按行业分成六组，围绕供应链协同、人才共享与场地联用提出 21 条具体需求。"
+      },
+      {
+        "key": "next_teaser",
+        "heading": "下期预告",
+        "body": "12 月将举办会员权益说明会与两场行业交流活动，报名通道在会员小程序开放。"
+      }
+    ],
+    "quote_cards": [
+      {
+        "text": "今天来的会员企业比去年多了三成，说明大家愿意把合作放到线下谈",
+        "speaker_id": "spk-01",
+        "speaker_label": "林致远",
+        "attributed": true,
+        "source_segment_id": "seg-01"
+      },
+      {
+        "text": "园区的价值不在工位，而在隔壁坐着谁",
+        "speaker_id": "spk-02",
+        "speaker_label": "一位嘉宾",
+        "attributed": false,
+        "source_segment_id": "seg-02"
+      },
+      {
+        "text": "下次想把上下游企业按产业链排座位，让交流更聚焦",
+        "speaker_id": "spk-03",
+        "speaker_label": "陈可",
+        "attributed": true,
+        "source_segment_id": "seg-04"
+      }
+    ],
+    "photo_suggestions": [
+      "主会场全景，签到台与活动主题板同框",
+      "嘉宾圆桌交流的中景，保留桌面物料"
+    ],
+    "lint_issues": []
+  },
+  "lint_issues": [],
+  "redaction": {
+    "removed_segments": 1,
+    "removed_items": 3,
+    "dropped_resource_leads": 2,
+    "dropped_action_items": 2,
+    "kept_segments": 4,
+    "kept_items": 5,
+    "removed_segment_ids": [
+      "seg-03"
+    ],
+    "dropped_item_ids": [
+      "it-04",
+      "it-07",
+      "it-08"
+    ]
+  },
+  "gateway": {
+    "request_id": "req-104d50d4b1884d56",
+    "feature_code": "ops.meeting.recap",
+    "template_id": "ops/meeting_recap/v1",
+    "schema_id": "ops.meeting_recap.v1",
+    "model": "mock-gateway-v1"
+  },
+  "created_at": "2026-12-04T15:05:12.680268+00:00",
+  "created_by": "ai-recap-worker"
+}
