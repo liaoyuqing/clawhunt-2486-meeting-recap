@@ -1,10 +1,10 @@
 """Pre-model redaction.
 
 Everything the model can see is produced here. The rule is fail-closed and
-structural: confidential segments never enter the payload, items that cite
-only confidential segments are dropped with them, and the commercial fields
-(resource leads, internal action items) are removed wholesale regardless of
-their provenance.
+structural: confidential segments never enter the payload, any item that cites
+a confidential segment is dropped whole, and the commercial fields (resource
+leads, internal action items) are removed wholesale regardless of provenance.
+The payload is an allowlist of fields, not a copy of the draft.
 """
 
 from __future__ import annotations
@@ -43,16 +43,17 @@ def confidential_segment_ids(draft: MeetingDraft) -> set[str]:
     return {segment.id for segment in draft.segments if segment.confidential}
 
 
-def cites_only_confidential(item: DraftItem, confidential: set[str]) -> bool:
-    """True when every cited segment is confidential.
+def cites_any_confidential(item: DraftItem, confidential: set[str]) -> bool:
+    """True when any cited segment is confidential.
 
-    An item that cites confidential and public segments is kept: it still
-    carries public provenance. An item that cites nothing is kept as well.
+    Deny-by-default: one confidential citation drops the whole item, so its
+    text has no path into the prompt even when it also cites public segments.
+    An item that cites nothing is kept, but it still has no body to leak.
     """
 
     if not item.source_segment_ids:
         return False
-    return set(item.source_segment_ids) <= confidential
+    return bool(set(item.source_segment_ids) & confidential)
 
 
 def visible_segments(draft: MeetingDraft, confidential: set[str]):
@@ -67,7 +68,7 @@ def redact_draft(draft: MeetingDraft) -> tuple[dict, RedactionReport]:
     kept_items: list[DraftItem] = []
     removed_item_ids: list[str] = []
     for item in draft.items:
-        if item.kind in INTERNAL_ITEM_KINDS or cites_only_confidential(item, confidential):
+        if item.kind in INTERNAL_ITEM_KINDS or cites_any_confidential(item, confidential):
             removed_item_ids.append(item.id)
             continue
         kept_items.append(item)

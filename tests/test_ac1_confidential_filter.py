@@ -38,18 +38,23 @@ def test_gateway_request_excludes_confidential_segment(build_service, sample_dra
     assert record.redaction.removed_segments == 1
 
 
-def test_confidential_only_item_dropped_and_mixed_item_kept(build_service, sample_drafts):
+def test_any_confidential_source_drops_the_whole_item(build_service, sample_drafts):
     service, gateway = build_service()
     draft = sample_drafts["2026-11-members-open-day"]
 
     record = service.create(draft.id)
 
     request_text = json.dumps(gateway.requests[0], ensure_ascii=False)
+    item_ids = [item["id"] for item in gateway.requests[0]["payload"]["items"]]
+    # it-04 cites only seg-03; it-05 mixes seg-03 with a public segment.
+    # Both are dropped: one confidential citation is enough.
     assert CONFIDENTIAL_ONLY_ITEM not in request_text
-    assert MIXED_ITEM in request_text
-    assert "it-04" not in [item["id"] for item in gateway.requests[0]["payload"]["items"]]
-    assert "it-05" in [item["id"] for item in gateway.requests[0]["payload"]["items"]]
-    assert "it-04" in record.redaction.dropped_item_ids
+    assert MIXED_ITEM not in request_text
+    assert "it-04" not in item_ids
+    assert "it-05" not in item_ids
+    assert {"it-04", "it-05"} <= set(record.redaction.dropped_item_ids)
+    assert record.redaction.removed_items == 4
+    assert record.redaction.kept_items == 4
 
 
 def test_http_body_sent_to_the_gateway_is_clean(build_service, sample_drafts):

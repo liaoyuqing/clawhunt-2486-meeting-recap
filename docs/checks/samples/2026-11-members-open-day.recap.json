@@ -1,5 +1,5 @@
 {
-  "id": "rcp-6d08155301fa",
+  "id": "rcp-43684b326f2e",
   "source_draft_id": "6a1c0f5e-3b7d-4c2a-9e11-5d4a8b2c7f30",
   "level": "L2",
   "status": "pending_review",
@@ -61,27 +61,28 @@
   "lint_issues": [],
   "redaction": {
     "removed_segments": 1,
-    "removed_items": 3,
+    "removed_items": 4,
     "dropped_resource_leads": 2,
     "dropped_action_items": 2,
     "kept_segments": 4,
-    "kept_items": 5,
+    "kept_items": 4,
     "removed_segment_ids": [
       "seg-03"
     ],
     "dropped_item_ids": [
       "it-04",
+      "it-05",
       "it-07",
       "it-08"
     ]
   },
   "gateway": {
-    "request_id": "req-104d50d4b1884d56",
+    "request_id": "req-0cd69a68d95142b5",
     "feature_code": "ops.meeting.recap",
     "template_id": "ops/meeting_recap/v1",
     "schema_id": "ops.meeting_recap.v1",
     "model": "mock-gateway-v1"
   },
-  "created_at": "2026-12-04T15:05:12.680268+00:00",
+  "created_at": "2026-12-04T15:32:55.179369+00:00",
   "created_by": "ai-recap-worker"
 }

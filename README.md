@@ -64,12 +64,12 @@ POST 的判定顺序与返回：
 ## 过滤与生成流程
 
 1. 门禁：草稿存在且未软删除 → status 必须为 effective → meeting_type 不得为 closed_door。
-2. 脱敏（app/redaction.py）：剔除 confidential=true 的全部分段；剔除 source_segment_ids 全部落在闭门分段内的条目（同时引用公开与闭门分段的条目保留，因为仍有公开来源）；整体剔除 resource_leads 与 action_items，以及 kind 为 resource_lead/action_item 的条目。
+2. 发送前结构性剔除（app/redaction.py，deny-by-default）：剔除 confidential=true 的全部分段；只要条目的 source_segment_ids 含任一闭门分段，整条删除（宁可少留，也不让闭门上下文进入模型）；整体剔除 resource_leads 与 action_items，以及 kind 为 resource_lead/action_item 的条目。payload 是固定字段白名单，不是草稿拷贝。
 3. 别名：public_quote_allowed=false 的发言人，在 payload、别名表和最终输出中一律写作「一位嘉宾」；其真名不会出现在提示词里。
 4. 渲染：模板装载后填入公开素材 JSON、可见引述候选、发言人称谓对照三个槽；渲染后若仍有未填槽位直接报错。
 5. 调用：请求体带 feature_code=ops.meeting.recap、template_id=ops/meeting_recap/v1、schema_id=ops/meeting_recap.v1、visibility=external、amount_policy=no_calculation。
 6. 修补与校验（app/linter.py）：标题 64 字、摘要 120 字、章节 4 节固定顺序、引述最多 3 条且每条 60 字、图片建议 1 到 6 条；署名由系统按发言人策略裁决，不采信模型自称；金额字样替换为「（金额略）」并记录 lint。
-7. 泄漏兜底：用未外发材料（闭门分段正文与标题、闭门条目的文字、商机与待办文字）的 12 字片段扫描输出，命中即 502 失败关闭，不产生草稿。
+7. 输出侧事后兜底（不是主要保障）：用未外发材料的 12 字片段扫描输出，命中即 502 失败关闭，不产生草稿；它不承诺覆盖改写与同义复述，真正的保障是第 2 步的发送前剔除。
 8. 入队：写入 L2 复核队列，send_state=not_sent；不存在任何直接对外发送的路径。
 
 ## 提示词与 Schema

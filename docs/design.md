@@ -15,10 +15,15 @@
 ## 脱敏不变量
 
 - 闭门分段（confidential=true）不进入 payload 的 segments。
-- source_segment_ids 全部落在闭门分段内的条目被删除；同时引用公开与闭门分段的条目保留，但 payload 中的 source_segment_ids 只保留公开分段 id。
+- 只要条目的 source_segment_ids 含任一闭门分段，整条删除；同时引用公开与闭门分段的条目也不再保留，策略是宁可少留也不泄漏上下文。
+- 因此模型可见的 payload 是字段白名单（draft_id、org_id、site_id、meeting_type、title、held_at、visibility、segments、items、speakers），items 只含公开来源条目。
 - resource_leads、action_items 两个顶层字段整体不进入 payload；kind 为 resource_lead/action_item 的条目同样删除。
 - 发言人只以别名出现：public_quote_allowed=false 的发言人在 payload、提示词别名表、最终输出里都是「一位嘉宾」，真名不出现。
 - payload 只包含 draft_id、org_id、site_id、meeting_type、title、held_at、visibility、segments、items、speakers 这些键；字段集合固定，新增字段必须显式加入并有测试。
+
+## 两级防线
+
+一级是发送前结构性剔除：闭门分段与任何引用闭门分段的条目在组装请求体之前就被删除，payload 字段固定为白名单，闭门文本没有进入模型上下文的通道。二级是输出侧 12 字片段扫描，只在生成后失败关闭地兜底（502 RECAP_OUTPUT_LEAK，不产生草稿）；它不承诺覆盖改写或同义复述，安全性由一级保证。
 
 ## 署名裁决
 
@@ -38,7 +43,7 @@ Schema 不包含任何金额字段；模板第 2 条硬性规则禁止金额数�
 
 可确定性修补的问题就地修补并记录 lint：标题/摘要/章节/引述超长、章节缺失或标题不符、引述重复或超过 3 条、图片建议为空或超量、非公开发言人被署名、金额字样。修补后仍不满足 Schema，或模型输出不是 JSON 对象，返回 502 GATEWAY_OUTPUT_INVALID，不产生草稿。
 
-输出泄漏兜底：把闭门分段正文与标题、闭门条目文字、商机与待办文字切成 12 字片段，扫描最终输出的规范化文本；任一片段命中即 502 RECAP_OUTPUT_LEAK，不写入队列。宁可失败也不放行疑似复现。
+输出泄漏兜底（事后兜底，非主要保障）：把闭门分段正文与标题、闭门条目文字、商机与待办文字切成 12 字片段，扫描最终输出的规范化文本；任一片段命中即 502 RECAP_OUTPUT_LEAK，不写入队列。它不覆盖改写与同义复述，真正的保障是发送前剔除。
 
 ## 契约与常量
 
